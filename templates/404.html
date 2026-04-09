@@ -1,0 +1,271 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 — Page Not Found | MUN Uzbekistan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <style>
+    .page-404 {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .canvas-404 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .content-404 {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 24px;
+    }
+
+    .num-404 {
+      font-size: clamp(120px, 22vw, 240px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #1a6ef5 0%, #60a5fa 40%, #1a6ef5 70%, #f5a623 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 60px rgba(26,110,245,0.4));
+      animation: glitch 6s infinite;
+      user-select: none;
+    }
+
+    @keyframes glitch {
+      0%, 90%, 100% { transform: translate(0); filter: drop-shadow(0 0 60px rgba(26,110,245,0.4)); }
+      91% { transform: translate(-3px, 1px); filter: drop-shadow(3px 0 0 #f5a623) drop-shadow(-3px 0 0 #1a6ef5); }
+      92% { transform: translate(3px, -1px); filter: drop-shadow(-3px 0 0 #f5a623) drop-shadow(3px 0 0 #1a6ef5); }
+      93% { transform: translate(0); filter: drop-shadow(0 0 60px rgba(26,110,245,0.4)); }
+      94% { transform: translate(2px, 2px); filter: drop-shadow(-2px 0 0 #f5a623) drop-shadow(2px 0 0 #1a6ef5); }
+      95% { transform: translate(0); filter: drop-shadow(0 0 60px rgba(26,110,245,0.4)); }
+    }
+
+    .lost-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26,110,245,0.12);
+      border: 1px solid rgba(26,110,245,0.3);
+      border-radius: 99px;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 24px;
+    }
+    .lost-dot {
+      width: 6px; height: 6px;
+      background: #60a5fa;
+      border-radius: 50%;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .title-404 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 800;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .desc-404 {
+      font-size: 16px;
+      color: #a0a0b0;
+      max-width: 420px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .actions-404 {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(26,110,245,0.08);
+      animation: orbiting 20s linear infinite;
+      pointer-events: none;
+    }
+    .orbit-1 { width: 300px; height: 300px; top: 50%; left: 50%; margin: -150px 0 0 -150px; animation-duration: 18s; }
+    .orbit-2 { width: 500px; height: 500px; top: 50%; left: 50%; margin: -250px 0 0 -250px; animation-duration: 28s; animation-direction: reverse; }
+    .orbit-3 { width: 700px; height: 700px; top: 50%; left: 50%; margin: -350px 0 0 -350px; animation-duration: 40s; }
+
+    .orbit::after {
+      content: '';
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      top: -3px; left: 50%;
+      box-shadow: 0 0 10px var(--blue);
+    }
+    @keyframes orbiting { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .scan-line {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(26,110,245,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      animation: scan 8s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes scan { 0%{background-position:0 0} 100%{background-position:0 100vh} }
+
+    @media (max-width: 480px) {
+      .actions-404 { flex-direction: column; width: 100%; max-width: 280px; }
+      .actions-404 .btn { width: 100%; }
+      .orbit-3 { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-404">
+  <canvas class="canvas-404" id="starCanvas"></canvas>
+  <div class="scan-line"></div>
+
+  <!-- Orbit rings -->
+  <div class="orbit orbit-1"></div>
+  <div class="orbit orbit-2"></div>
+  <div class="orbit orbit-3"></div>
+
+  <div class="content-404">
+    <div class="lost-badge">
+      <span class="lost-dot"></span>
+      Signal Lost
+    </div>
+
+    <div class="num-404">404</div>
+
+    <h1 class="title-404">Page Not Found</h1>
+    <p class="desc-404">
+      It seems this delegate wandered off the map. The page you're looking for doesn't exist or has been moved.
+    </p>
+
+    <div class="actions-404">
+      <a href="/" class="btn btn-primary btn-lg">← Back to Home</a>
+      <a href="/events/" class="btn btn-outline btn-lg">Browse Events</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('starCanvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+let mouse = { x: -9999, y: -9999 };
+let w, h;
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+
+function makeStars() {
+  stars = [];
+  const count = Math.floor((w * h) / 7000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.6 + 0.2,
+      alpha: Math.random() * 0.7 + 0.1,
+      dx: (Math.random() - 0.5) * 0.25,
+      dy: (Math.random() - 0.5) * 0.25,
+      ox: 0, oy: 0,
+    });
+  }
+}
+
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+window.addEventListener('touchmove', e => {
+  mouse.x = e.touches[0].clientX;
+  mouse.y = e.touches[0].clientY;
+}, { passive: true });
+
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+
+  for (let i = 0; i < stars.length; i++) {
+    const s = stars[i];
+
+    // Mouse repulsion
+    const dx = s.x - mouse.x;
+    const dy = s.y - mouse.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 120) {
+      const force = (120 - dist) / 120;
+      s.x += (dx / dist) * force * 2;
+      s.y += (dy / dist) * force * 2;
+    }
+
+    s.x += s.dx;
+    s.y += s.dy;
+    if (s.x < 0) s.x = w;
+    if (s.x > w) s.x = 0;
+    if (s.y < 0) s.y = h;
+    if (s.y > h) s.y = 0;
+
+    // Draw connections
+    for (let j = i + 1; j < stars.length; j++) {
+      const t = stars[j];
+      const cdx = s.x - t.x;
+      const cdy = s.y - t.y;
+      const cd = Math.sqrt(cdx * cdx + cdy * cdy);
+      if (cd < 110) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(26,110,245,${0.18 * (1 - cd / 110)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(t.x, t.y);
+        ctx.stroke();
+      }
+    }
+
+    // Draw star
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(100,160,255,${s.alpha})`;
+    ctx.fill();
+  }
+
+  requestAnimationFrame(draw);
+}
+
+resize();
+makeStars();
+draw();
+window.addEventListener('resize', () => { resize(); makeStars(); });
+</script>
+</body>
+</html>

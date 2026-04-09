@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Login" %} — MUN Uzbekistan{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <canvas class="star-canvas"></canvas>
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>{% trans "Welcome Back" %}</h1>
+      <p>{% trans "Login to your MUN Uzbekistan account" %}</p>
+    </div>
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary btn-full">{% trans "Login" %}</button>
+    </form>
+    <p class="auth-switch">{% trans "Don't have an account?" %} <a href="{% url 'register' %}">{% trans "Register here" %}</a></p>
+  </div>
+</div>
+{% endblock %}

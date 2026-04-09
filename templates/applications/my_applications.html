@@ -1,0 +1,49 @@
+{% extends 'dashboard/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "My Applications" %} — MUN Uzbekistan{% endblock %}
+{% block dashboard_content %}
+<div class="dash-section">
+  <div class="dash-section-header">
+    <h2>{% trans "My Applications" %}</h2>
+    <a href="{% url 'events' %}" class="btn btn-primary btn-sm">{% trans "Browse Events" %}</a>
+  </div>
+  {% if applications %}
+  <div class="dash-event-list">
+    {% for app in applications %}
+    <div class="dash-event-item dash-event-item-full">
+      <div class="dash-event-info">
+        <p class="dash-event-title">{{ app.event.title }}</p>
+        <p class="dash-event-meta">{{ app.event.location }} &nbsp;|&nbsp; {{ app.event.start_date|date:"M d, Y" }}</p>
+        <p class="dash-event-meta">{% trans "Submitted" %}: {{ app.submitted_at|date:"M d, Y" }}</p>
+        <p class="dash-event-meta">{% trans "Committee" %}: {{ app.preferred_committee }}</p>
+        {% if app.admin_note %}
+        <p class="dash-event-meta" style="color:var(--gold);margin-top:6px">{% trans "Note" %}: {{ app.admin_note }}</p>
+        {% endif %}
+      </div>
+      <div class="dash-event-actions">
+        {% if app.status == 'pending' %}
+          <span class="app-status app-status-pending">{% trans "Pending" %}</span>
+        {% elif app.status == 'approved' %}
+          <span class="app-status app-status-approved">{% trans "Approved" %}</span>
+        {% elif app.status == 'rejected' %}
+          <span class="app-status app-status-rejected">{% trans "Rejected" %}</span>
+        {% endif %}
+        <a href="{% url 'application_detail' app.pk %}" class="btn btn-outline btn-sm">{% trans "View" %}</a>
+        {% if app.status == 'pending' %}
+        <form method="post" action="{% url 'withdraw_application' app.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm" onclick="return confirm('{% trans "Withdraw this application?" %}')">{% trans "Withdraw" %}</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>{% trans "You haven't applied to any events yet." %}</p>
+    <a href="{% url 'events' %}" class="btn btn-primary">{% trans "Browse Events" %}</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

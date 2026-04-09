@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}MUN Uzbekistan — Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <canvas class="star-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-accent-line"></div>
+      <h1 class="hero-title">MUN<br>Uzbekistan</h1>
+      <p class="hero-subtitle">{% trans "The first national Model United Nations platform connecting all 13 regions of Uzbekistan. Shaping tomorrow's diplomats today." %}</p>
+      <div class="hero-actions">
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">{% trans "Apply Now" %}</a>
+        <a href="{% url 'events' %}" class="btn btn-outline btn-lg">{% trans "Explore Events" %}</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-map-wrap">
+        <img src="{% static 'images/munuzlogo.jpg' %}" alt="Uzbekistan Map" class="hero-map-img">
+        <div class="hero-map-glow"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">{% trans "Scroll" %}</div>
+</section>
+
+<section class="about-section">
+  <canvas class="star-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-tag">
+          <div class="section-tag-bar"></div>
+          <h2>{% trans "What is MUN Uzbekistan?" %}</h2>
+        </div>
+        <p>{% trans "Model United Nations (MUN) is an educational simulation where students learn about diplomacy, international relations, and the United Nations. MUN Uzbekistan is the first unified platform designed to bring this experience to every corner of the country." %}</p>
+        <p>{% trans "We connect passionate young leaders from all 13 regions, providing them with the tools, resources, and opportunities to debate global issues and shape the future." %}</p>
+        <ul class="about-checklist">
+          <li><span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>{% trans "Develop critical thinking and public speaking skills" %}</li>
+          <li><span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>{% trans "Network with ambitious youth across 13 regions" %}</li>
+          <li><span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>{% trans "Understand global issues and international relations" %}</li>
+          <li><span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>{% trans "Enhance leadership and negotiation capabilities" %}</li>
+        </ul>
+      </div>
+      <div class="diplomacy-card">
+        <p class="diplomacy-card-title">{% trans "Diplomacy in Action" %}</p>
+        <div class="diplomacy-card-divider"></div>
+        <p class="diplomacy-card-quote">"To build a better world, we must first understand it."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--<section class="stats-section">-->
+<!--  <canvas class="star-canvas"></canvas>-->
+<!--  <div class="container" style="position:relative;z-index:1">-->
+<!--    <div class="stats-grid">-->
+<!--      <div><span class="stat-number">13</span><span class="stat-label">{% trans "Regions" %}</span></div>-->
+<!--      <div><span class="stat-number">1,000+</span><span class="stat-label">{% trans "Members" %}</span></div>-->
+<!--      <div><span class="stat-number">50+</span><span class="stat-label">{% trans "Events" %}</span></div>-->
+<!--      <div><span class="stat-number">3+</span><span class="stat-label">{% trans "Years" %}</span></div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
+
+<!--{% if partners %}-->
+<!--<div class="partners-ticker-wrap">-->
+<!--  <p class="ticker-label">{% trans "Proudly Supported By" %}</p>-->
+<!--  <div class="logos-slide" id="logosSlide">-->
+<!--    {% for partner in partners %}-->
+<!--      {% if partner.logo %}-->
+<!--        <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">-->
+<!--      {% else %}-->
+<!--        <span class="ticker-text">{{ partner.name }}</span>-->
+<!--      {% endif %}-->
+<!--    {% endfor %}-->
+<!--  </div>-->
+<!--</div>-->
+<!--<script>-->
+<!--  (function() {-->
+<!--    var slide = document.getElementById('logosSlide');-->
+<!--    if (slide) {-->
+<!--      var clone = slide.cloneNode(true);-->
+<!--      clone.id = '';-->
+<!--      slide.parentNode.appendChild(clone);-->
+<!--    }-->
+<!--  })();-->
+<!--</script>-->
+<!--{% endif %}-->
+
+
+<!--<section class="partners-section">-->
+<!--    <div class="logo-slider">-->
+<!--        <div class="logo-track">-->
+<!--            &lt;!&ndash; Repeat your logos here &ndash;&gt;-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 1"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 2"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 3"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 4"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 5"></div>-->
+
+<!--            &lt;!&ndash; Duplicate for infinite scroll effect &ndash;&gt;-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 1"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 2"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 3"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 4"></div>-->
+<!--            <div class="slide"><img src="{% static 'images/logopift.jpg' %}" alt="Logo 5"></div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+
+{% if partners %}
+<div class="partners-ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-inner" id="partnersTicker">
+
+          <div class="ticker-item">
+            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
+          </div>
+          <div class="ticker-item">
+            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
+          </div>
+
+
+    </div>
+  </div>
+</div>
+
+
+{% endif %}
+
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" style="margin-bottom:0">
+        <div class="section-tag-bar"></div>
+        <h2>{% trans "Upcoming Events" %}</h2>
+      </div>
+      <a href="{% url 'events' %}" class="btn btn-outline btn-sm">{% trans "View All" %}</a>
+    </div>
+    {% if all_events %}
+    <div class="cards-grid">
+      {% for event in all_events %}{% with forloop.counter as i %}
+      <div class="event-card">
+        <span class="region-badge {% if i == 1 %}badge-blue{% elif i == 2 %}badge-orange{% elif i == 3 %}badge-teal{% else %}badge-green{% endif %}">{{ event.location|truncatechars:12 }}</span>
+        <h3>{{ event.title }}</h3>
+        <div class="card-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>{{ event.start_date|date:"M d" }} – {{ event.end_date|date:"M d, Y" }}</div>
+        <div class="card-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>{{ event.location }}</div>
+        <div class="card-apply"><span class="spots-text">{{ event.spots_left }} {% trans "spots left" %}</span><a href="{% url 'event_detail' event.pk %}">{% trans "Apply Now" %} →</a></div>
+      </div>
+      {% endwith %}{% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:60px 0;color:var(--text-soft)"><p>{% trans "No upcoming events yet. Check back soon!" %}</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-section">
+  <canvas class="star-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="cta-box">
+      <h2>{% trans "Ready to Represent?" %}</h2>
+      <p>{% trans "Create your delegate account and start your diplomatic journey today." %}</p>
+      <a href="{% url 'register' %}" class="btn btn-primary btn-lg">{% trans "Get Started" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

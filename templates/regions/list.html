@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Regions — MUN Uzbekistan{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <canvas class="star-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="section-tag">
+      <div class="section-tag-bar"></div>
+      <h1>Regions</h1>
+    </div>
+    <p>MUN Uzbekistan brings together delegates from all regions of the country.</p>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    {% if regions %}
+    <div class="cards-grid cards-grid-3">
+      {% for region in regions %}
+      <div class="region-card">
+        {% if region.image %}
+        <div class="card-img" style="background-image:url('{{ region.image.url }}')"></div>
+        {% else %}
+        <div class="card-img region-img-placeholder"></div>
+        {% endif %}
+        <div class="card-body">
+          <h3>{{ region.name }}</h3>
+          {% if region.description %}<p class="card-desc">{{ region.description|truncatechars:120 }}</p>{% endif %}
+          <span class="delegate-count">👥 {{ region.delegate_count }} delegates</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><p>No regions added yet.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'dashboard/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Application" %} — {{ application.event.title }}{% endblock %}
+{% block dashboard_content %}
+<div class="dash-section">
+  <div class="dash-section-header">
+    <h2>{% trans "Application Details" %}</h2>
+    <a href="{% url 'my_applications' %}" class="btn btn-outline btn-sm">← {% trans "Back" %}</a>
+  </div>
+
+  <div class="app-detail-grid">
+    <div>
+      <div class="app-detail-block">
+        <h4>{% trans "Event" %}</h4>
+        <p style="font-weight:700;font-size:16px;margin-bottom:8px">{{ application.event.title }}</p>
+        <div class="card-meta" style="margin-bottom:4px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ application.event.location }}
+        </div>
+        <div class="card-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          {{ application.event.start_date|date:"M d, Y" }}
+        </div>
+      </div>
+
+      <div class="app-detail-block">
+        <h4>{% trans "Personal Info" %}</h4>
+        <div class="app-detail-row"><span>{% trans "Full Name" %}</span><strong>{{ application.full_name }}</strong></div>
+        <div class="app-detail-row"><span>{% trans "Date of Birth" %}</span><strong>{{ application.date_of_birth|date:"M d, Y" }}</strong></div>
+        <div class="app-detail-row"><span>{% trans "Phone" %}</span><strong>{{ application.phone }}</strong></div>
+        <div class="app-detail-row"><span>{% trans "Region" %}</span><strong>{{ application.region }}</strong></div>
+        <div class="app-detail-row"><span>{% trans "School" %}</span><strong>{{ application.school }}</strong></div>
+      </div>
+
+      <div class="app-detail-block">
+        <h4>{% trans "MUN Details" %}</h4>
+        <div class="app-detail-row"><span>{% trans "Preferred Committee" %}</span><strong>{{ application.preferred_committee }}</strong></div>
+        <div class="app-detail-block-text" style="margin-top:16px">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);display:block;margin-bottom:8px">{% trans "Motivation Letter" %}</span>
+          <p style="font-size:14px;color:var(--text-soft);line-height:1.8">{{ application.motivation }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-card">
+        <h3>{% trans "Status" %}</h3>
+        <div style="margin:20px 0;text-align:center">
+          {% if application.status == 'pending' %}
+            <span class="app-status app-status-pending" style="font-size:15px;padding:12px 24px;display:inline-block">{% trans "Pending Review" %}</span>
+          {% elif application.status == 'approved' %}
+            <span class="app-status app-status-approved" style="font-size:15px;padding:12px 24px;display:inline-block">{% trans "Approved" %}</span>
+          {% elif application.status == 'rejected' %}
+            <span class="app-status app-status-rejected" style="font-size:15px;padding:12px 24px;display:inline-block">{% trans "Rejected" %}</span>
+          {% endif %}
+        </div>
+        {% if application.admin_note %}
+        <div style="padding:16px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:8px;margin-top:12px">
+          <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px">{% trans "Note" %}</p>
+          <p style="font-size:14px;color:var(--text-soft)">{{ application.admin_note }}</p>
+        </div>
+        {% endif %}
+        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+        <p class="dash-event-meta">{% trans "Submitted" %}: {{ application.submitted_at|date:"M d, Y H:i" }}</p>
+        {% if application.reviewed_at %}
+        <p class="dash-event-meta">{% trans "Reviewed" %}: {{ application.reviewed_at|date:"M d, Y H:i" }}</p>
+        {% endif %}
+        {% if application.status == 'pending' %}
+        <form method="post" action="{% url 'withdraw_application' application.pk %}" style="margin-top:20px">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-full btn-sm" onclick="return confirm('{% trans "Withdraw this application?" %}')">{% trans "Withdraw Application" %}</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.app-detail-grid { display: grid; grid-template-columns: 1fr 280px; gap: 32px; align-items: start; margin-top: 8px; }
+.app-detail-block { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.app-detail-block:last-child { border-bottom: none; }
+.app-detail-block h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue); margin-bottom: 16px; }
+.app-detail-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 14px; gap: 12px; flex-wrap: wrap; }
+.app-detail-row span { color: var(--text-soft); flex-shrink: 0; }
+.app-detail-row strong { color: var(--text); text-align: right; }
+@media (max-width: 768px) {
+  .app-detail-grid { grid-template-columns: 1fr; }
+  .app-detail-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .app-detail-row strong { text-align: left; }
+}
+</style>
+{% endblock %}

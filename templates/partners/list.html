@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Our Partners" %} — MUN Uzbekistan{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <canvas class="star-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="section-tag">
+      <div class="section-tag-bar"></div>
+      <h1>{% trans "Our Partners" %}</h1>
+    </div>
+    <p>{% trans "Organizations and institutions that support MUN Uzbekistan." %}</p>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    {% if gold %}
+    <div class="partner-tier">
+      <h2 class="tier-title tier-gold">{% trans "Gold Partners" %}</h2>
+      <div class="partners-grid partners-grid-lg">
+        {% for p in gold %}<a href="{{ p.website }}" target="_blank" class="partner-card">{% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}">{% else %}<span>{{ p.name }}</span>{% endif %}</a>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if silver %}
+    <div class="partner-tier">
+      <h2 class="tier-title tier-silver">{% trans "Silver Partners" %}</h2>
+      <div class="partners-grid">
+        {% for p in silver %}<a href="{{ p.website }}" target="_blank" class="partner-card">{% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}">{% else %}<span>{{ p.name }}</span>{% endif %}</a>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if bronze %}
+    <div class="partner-tier">
+      <h2 class="tier-title tier-bronze">{% trans "Bronze Partners" %}</h2>
+      <div class="partners-grid">
+        {% for p in bronze %}<a href="{{ p.website }}" target="_blank" class="partner-card">{% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}">{% else %}<span>{{ p.name }}</span>{% endif %}</a>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if supporters %}
+    <div class="partner-tier">
+      <h2 class="tier-title">{% trans "Supporters" %}</h2>
+      <div class="partners-grid partners-grid-sm">
+        {% for p in supporters %}<a href="{{ p.website }}" target="_blank" class="partner-card">{% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}">{% else %}<span>{{ p.name }}</span>{% endif %}</a>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if not gold and not silver and not bronze and not supporters %}
+    <div class="empty-state"><p>{% trans "No partners listed yet." %}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

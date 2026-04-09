@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Events" %} — MUN Uzbekistan{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <canvas class="star-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="section-tag">
+      <div class="section-tag-bar"></div>
+      <h1>{% trans "Events" %}</h1>
+    </div>
+    <p>{% trans "Find and register for upcoming MUN conferences across Uzbekistan." %}</p>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="filter-bar">
+      <a href="{% url 'events' %}" class="filter-btn {% if not current_status %}active{% endif %}">{% trans "All" %}</a>
+      <a href="?status=upcoming" class="filter-btn {% if current_status == 'upcoming' %}active{% endif %}">{% trans "Upcoming" %}</a>
+      <a href="?status=ongoing" class="filter-btn {% if current_status == 'ongoing' %}active{% endif %}">{% trans "Ongoing" %}</a>
+      <a href="?status=completed" class="filter-btn {% if current_status == 'completed' %}active{% endif %}">{% trans "Completed" %}</a>
+    </div>
+    {% if events %}
+    <div class="cards-grid cards-grid-3">
+      {% for event in events %}{% with forloop.counter as i %}
+      <div class="event-card">
+        <span class="region-badge {% if i == 1 %}badge-blue{% elif i == 2 %}badge-orange{% elif i == 3 %}badge-teal{% elif i == 4 %}badge-green{% else %}badge-purple{% endif %}">
+          {{ event.location|truncatechars:14 }}
+        </span>
+        <h3>{{ event.title }}</h3>
+        <div class="card-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          {{ event.start_date|date:"M d, Y" }} – {{ event.end_date|date:"M d, Y" }}
+        </div>
+        <div class="card-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ event.location }}
+        </div>
+        {% if event.short_description or event.description %}
+        <p class="card-desc">{{ event.short_description|default:event.description|truncatechars:100 }}</p>
+        {% endif %}
+        <div class="card-apply">
+          <span class="spots-text">{{ event.spots_left }} / {{ event.capacity }} {% trans "spots left" %}</span>
+          <a href="{% url 'event_detail' event.pk %}">{% trans "Details" %} →</a>
+        </div>
+      </div>
+      {% endwith %}{% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><p>{% trans "No events found." %}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

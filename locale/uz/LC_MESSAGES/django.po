@@ -1,0 +1,105 @@
+# Uzbek translations for MUN Uzbekistan
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uz\n"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Events"
+msgstr "Tadbirlar"
+
+msgid "Partners"
+msgstr "Hamkorlar"
+
+msgid "Dashboard"
+msgstr "Kabinet"
+
+msgid "Login"
+msgstr "Kirish"
+
+msgid "Register"
+msgstr "Ro'yxatdan o'tish"
+
+msgid "Logout"
+msgstr "Chiqish"
+
+msgid "Apply Now"
+msgstr "Ariza topshirish"
+
+msgid "Explore Events"
+msgstr "Tadbirlarni ko'rish"
+
+msgid "Get Started"
+msgstr "Boshlash"
+
+msgid "View All"
+msgstr "Barchasini ko'rish"
+
+msgid "What is MUN Uzbekistan?"
+msgstr "MUN O'zbekiston nima?"
+
+msgid "Upcoming Events"
+msgstr "Yaqinlashayotgan tadbirlar"
+
+msgid "Our Partners"
+msgstr "Bizning hamkorlarimiz"
+
+msgid "Ready to Represent?"
+msgstr "Vakillik qilishga tayyormisiz?"
+
+msgid "Diplomacy in Action"
+msgstr "Diplomatiya amalda"
+
+msgid "Regions"
+msgstr "Hududlar"
+
+msgid "Members"
+msgstr "A'zolar"
+
+msgid "Years"
+msgstr "Yillar"
+
+msgid "Scroll"
+msgstr "Pastga"
+
+msgid "Proudly Supported By"
+msgstr "Qo'llab-quvvatlovchi"
+
+msgid "My Events"
+msgstr "Mening tadbirlarim"
+
+msgid "My Applications"
+msgstr "Mening arizalarim"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Settings"
+msgstr "Sozlamalar"
+
+msgid "Overview"
+msgstr "Umumiy ko'rinish"
+
+msgid "Welcome Back"
+msgstr "Qaytib keldingiz"
+
+msgid "Create Account"
+msgstr "Hisob yaratish"
+
+msgid "Submit Application"
+msgstr "Arizani yuborish"
+
+msgid "Back to Home"
+msgstr "Bosh sahifaga qaytish"
+
+msgid "Browse Events"
+msgstr "Tadbirlarni ko'rish"
+
+msgid "Page Not Found"
+msgstr "Sahifa topilmadi"
+
+msgid "Signal Lost"
+msgstr "Signal yo'qoldi"

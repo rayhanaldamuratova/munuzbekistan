@@ -1,0 +1,41 @@
+{% extends 'dashboard/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "My Events" %} — MUN Uzbekistan{% endblock %}
+{% block dashboard_content %}
+<div class="dash-section">
+  <div class="dash-section-header">
+    <h2>{% trans "My Events" %}</h2>
+    <a href="{% url 'events' %}" class="btn btn-primary btn-sm">{% trans "Browse Events" %}</a>
+  </div>
+  {% if registrations %}
+  <div class="dash-event-list">
+    {% for reg in registrations %}
+    <div class="dash-event-item dash-event-item-full">
+      <div class="dash-event-info">
+        <p class="dash-event-title">{{ reg.event.title }}</p>
+        <p class="dash-event-meta">{{ reg.event.location }}</p>
+        <p class="dash-event-meta">{{ reg.event.start_date|date:"M d, Y" }} – {{ reg.event.end_date|date:"M d, Y" }}</p>
+        <p class="dash-event-meta">{% trans "Registered" %}: {{ reg.registered_at|date:"M d, Y" }}</p>
+      </div>
+      <div class="dash-event-actions">
+        <span class="badge badge-{{ reg.event.status }}">{{ reg.event.get_status_display }}</span>
+        {% if reg.confirmed %}<span class="badge badge-confirmed">{% trans "Confirmed" %}</span>{% endif %}
+        <a href="{% url 'event_detail' reg.event.pk %}" class="btn btn-outline btn-sm">{% trans "View" %}</a>
+        {% if reg.event.status == 'upcoming' %}
+        <form method="post" action="{% url 'unregister_event' reg.event.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm" onclick="return confirm('{% trans "Cancel registration?" %}')">{% trans "Cancel" %}</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>{% trans "You haven't registered for any events yet." %}</p>
+    <a href="{% url 'events' %}" class="btn btn-primary">{% trans "Browse Events" %}</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

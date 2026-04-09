@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Apply Now" %} — {{ event.title }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <canvas class="star-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:1">
+    <a href="{% url 'event_detail' event.pk %}" class="back-link">← {% trans "Back to Event" %}</a>
+    <div class="section-tag" style="margin-top:12px">
+      <div class="section-tag-bar"></div>
+      <h1 style="font-size:clamp(28px,5vw,52px);text-transform:uppercase;letter-spacing:0.02em">{% trans "Apply Now" %}</h1>
+    </div>
+    <p style="color:var(--text-soft);margin-top:8px">{% trans "Applying for" %}: <strong style="color:var(--text)">{{ event.title }}</strong> — {{ event.start_date|date:"M d, Y" }}</p>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="apply-layout">
+
+      <div class="apply-form-card">
+        <form method="post" class="apply-form">
+          {% csrf_token %}
+
+          <div class="form-section">
+            <h3 class="form-section-title">{% trans "Personal Information" %}</h3>
+            <div class="form-grid">
+              <div class="form-group form-group-full">
+                <label>{% trans "Full Name" %} *</label>
+                {{ form.full_name }}
+                {% if form.full_name.errors %}<span class="field-error">{{ form.full_name.errors|join:", " }}</span>{% endif %}
+              </div>
+              <div class="form-group">
+                <label>{% trans "Date of Birth" %} *</label>
+                {{ form.date_of_birth }}
+                {% if form.date_of_birth.errors %}<span class="field-error">{{ form.date_of_birth.errors|join:", " }}</span>{% endif %}
+              </div>
+              <div class="form-group">
+                <label>{% trans "Phone Number" %} *</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}<span class="field-error">{{ form.phone.errors|join:", " }}</span>{% endif %}
+              </div>
+              <div class="form-group">
+                <label>{% trans "Region" %} *</label>
+                {{ form.region }}
+                {% if form.region.errors %}<span class="field-error">{{ form.region.errors|join:", " }}</span>{% endif %}
+              </div>
+              <div class="form-group">
+                <label>{% trans "School / University" %} *</label>
+                {{ form.school }}
+                {% if form.school.errors %}<span class="field-error">{{ form.school.errors|join:", " }}</span>{% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title">{% trans "MUN Details" %}</h3>
+            <div class="form-grid">
+              <div class="form-group form-group-full">
+                <label>{% trans "Preferred Committee" %} *</label>
+                {{ form.preferred_committee }}
+                {% if form.preferred_committee.errors %}<span class="field-error">{{ form.preferred_committee.errors|join:", " }}</span>{% endif %}
+              </div>
+              <div class="form-group form-group-full">
+                <label>{% trans "Motivation Letter" %} *</label>
+                {% if event.motivation_theme %}
+                <div class="motivation-theme-box">
+                  <div class="motivation-theme-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    {% trans "Essay Theme" %}
+                  </div>
+                  <p class="motivation-theme-text">{{ event.motivation_theme }}</p>
+                </div>
+                {% else %}
+                <p style="font-size:12px;color:var(--text-dim);margin-bottom:8px">{% trans "Tell us why you want to participate and what you hope to gain from this experience." %}</p>
+                {% endif %}
+                {{ form.motivation }}
+                {% if form.motivation.errors %}<span class="field-error">{{ form.motivation.errors|join:", " }}</span>{% endif %}
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full">{% trans "Submit Application" %}</button>
+        </form>
+      </div>
+
+      <div class="apply-sidebar">
+        <div class="sidebar-card">
+          <h3>{% trans "Event Details" %}</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+            <div class="card-meta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              {{ event.start_date|date:"M d" }} – {{ event.end_date|date:"M d, Y" }}
+            </div>
+            <div class="card-meta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              {{ event.location }}
+            </div>
+            <div class="card-meta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              {{ event.spots_left }} {% trans "spots remaining" %}
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+          <h4 style="font-size:14px;margin-bottom:14px;color:var(--text-soft)">{% trans "What happens next?" %}</h4>
+          <div class="apply-steps">
+            <div class="apply-step"><span class="step-num">1</span><span>{% trans "Submit your application" %}</span></div>
+            <div class="apply-step"><span class="step-num">2</span><span>{% trans "Admin reviews within 3–5 days" %}</span></div>
+            <div class="apply-step"><span class="step-num">3</span><span>{% trans "Check your dashboard for the result" %}</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.apply-layout { display: grid; grid-template-columns: 1fr 320px; gap: 40px; align-items: start; }
+.apply-form-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px; }
+.form-section { margin-bottom: 32px; }
+.form-section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.apply-steps { display: flex; flex-direction: column; gap: 14px; }
+.apply-step { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--text-soft); }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(26,110,245,0.12); border: 1px solid var(--blue); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
+.apply-sidebar { position: sticky; top: 88px; }
+@media (max-width: 768px) {
+  .apply-layout { grid-template-columns: 1fr; }
+  .apply-sidebar { position: static; }
+  .apply-form-card { padding: 20px; }
+  .form-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+{% endblock %}

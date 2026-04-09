@@ -1,0 +1,41 @@
+{% extends 'dashboard/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Dashboard" %} — MUN Uzbekistan{% endblock %}
+{% block dashboard_content %}
+<div class="dash-section">
+  <h2>{% trans "Welcome" %}, {{ user.first_name|default:user.username|upper }}!</h2>
+  <p class="dash-subtitle">{% trans "Here's your MUN Uzbekistan overview." %}</p>
+  <div class="dash-stats">
+    <div class="dash-stat">
+      <span class="dash-stat-num">{{ registrations.count }}</span>
+      <span class="dash-stat-label">{% trans "Events Registered" %}</span>
+    </div>
+    <div class="dash-stat">
+      <span class="dash-stat-num">{{ registrations|length }}</span>
+      <span class="dash-stat-label">{% trans "Upcoming" %}</span>
+    </div>
+  </div>
+  <div class="dash-recent">
+    <h3>{% trans "Recent Registrations" %}</h3>
+    {% if registrations %}
+    <div class="dash-event-list">
+      {% for reg in registrations|slice:":3" %}
+      <div class="dash-event-item">
+        <div class="dash-event-info">
+          <p class="dash-event-title">{{ reg.event.title }}</p>
+          <p class="dash-event-meta">{{ reg.event.location }} &nbsp;|&nbsp; {{ reg.event.start_date|date:"M d, Y" }}</p>
+        </div>
+        <span class="badge badge-{{ reg.event.status }}">{{ reg.event.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="{% url 'my_events' %}" class="btn btn-outline">{% trans "View All" %} →</a>
+    {% else %}
+    <div class="empty-state">
+      <p>{% trans "You haven't registered for any events yet." %}</p>
+      <a href="{% url 'events' %}" class="btn btn-primary">{% trans "Browse Events" %}</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'dashboard/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Profile" %} — MUN Uzbekistan{% endblock %}
+{% block dashboard_content %}
+<div class="dash-section">
+  <h2>{% trans "Edit Profile" %}</h2>
+
+  <!-- Current avatar preview -->
+  <div class="avatar-preview-wrap">
+    {% if user.avatar %}
+    <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="avatar-preview">
+    {% else %}
+    <div class="avatar-preview avatar-preview-placeholder">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</div>
+    {% endif %}
+    <div>
+      <p class="avatar-name">{{ user.get_full_name|default:user.username }}</p>
+      <p class="avatar-email">{{ user.email }}</p>
+    </div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" class="profile-form">
+    {% csrf_token %}
+    <div class="form-grid">
+      {% for field in form %}
+      <div class="form-group {% if field.name == 'bio' %}form-group-full{% endif %}">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">{% trans "Save Changes" %}</button>
+  </form>
+</div>
+
+<style>
+.avatar-preview-wrap {
+  display: flex; align-items: center; gap: 20px;
+  margin-bottom: 32px; padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.avatar-preview {
+  width: 80px; height: 80px; border-radius: 50%;
+  object-fit: cover; border: 3px solid var(--blue);
+}
+.avatar-preview-placeholder {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--blue); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; color: white;
+  flex-shrink: 0;
+}
+.avatar-name { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.avatar-email { font-size: 13px; color: var(--text-soft); }
+</style>
+{% endblock %}
