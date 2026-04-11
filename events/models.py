@@ -23,6 +23,17 @@ class Event(models.Model):
         verbose_name='Motivation Letter Theme',
         help_text='The essay topic/question delegates must write about.'
     )
+    # Price field
+    price = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True,
+        verbose_name='Registration Fee',
+        help_text='Leave empty if the event is free.'
+    )
+    price_currency = models.CharField(
+        max_length=10, default='UZS',
+        verbose_name='Currency',
+        help_text='e.g. UZS, USD'
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -38,6 +49,12 @@ class Event(models.Model):
     @property
     def spots_left(self):
         return self.capacity - self.registered_count
+
+    @property
+    def price_display(self):
+        if self.price is None or self.price == 0:
+            return 'Free'
+        return f"{self.price:,.0f} {self.price_currency}"
 
 
 class EventRegistration(models.Model):

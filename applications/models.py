@@ -9,35 +9,34 @@ class Application(models.Model):
         ('rejected', 'Rejected'),
     ]
 
-    EXPERIENCE_CHOICES = [
-        ('beginner',     'Beginner'),
-        ('intermediate', 'Intermediate'),
-        ('advanced',     'Advanced'),
-    ]
-
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name='applications'
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='applications'
     )
-
     event = models.ForeignKey(
-        'events.Event',
-        on_delete=models.CASCADE,
-        related_name='applications'
+        'events.Event', on_delete=models.CASCADE, related_name='applications'
     )
 
-    full_name       = models.CharField(max_length=200)
-    date_of_birth   = models.DateField()
-    phone           = models.CharField(max_length=20)
-    region          = models.CharField(max_length=100)
-    school          = models.CharField(max_length=200)
+    # Personal info
+    full_name     = models.CharField(max_length=200)
+    date_of_birth = models.DateField()
+    phone         = models.CharField(max_length=20)
+    region        = models.CharField(max_length=100)
+    school        = models.CharField(max_length=200)
 
+    # Telegram
+    telegram      = models.CharField(
+        max_length=100, blank=True,
+        verbose_name='Telegram Username',
+        help_text='Your Telegram username without @, e.g. john_doe'
+    )
+
+    # MUN-specific
     preferred_committee = models.CharField(max_length=200)
     motivation          = models.TextField()
 
+    # Status
     status     = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
-    admin_note = models.TextField(blank=True, help_text='Optional note from admin to applicant')
+    admin_note = models.TextField(blank=True)
 
     submitted_at = models.DateTimeField(auto_now_add=True)
     reviewed_at  = models.DateTimeField(null=True, blank=True)

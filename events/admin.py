@@ -3,7 +3,7 @@ from .models import Event, EventRegistration
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
-    list_display = ('title', 'status', 'start_date', 'location', 'registered_count', 'capacity')
+    list_display = ('title', 'status', 'start_date', 'location', 'price_display', 'registered_count', 'capacity')
     list_filter = ('status', 'is_featured')
     search_fields = ('title', 'location')
     fieldsets = (
@@ -13,9 +13,13 @@ class EventAdmin(admin.ModelAdmin):
         ('Date & Location', {
             'fields': ('location', 'start_date', 'end_date', 'status', 'capacity')
         }),
+        ('Registration Fee', {
+            'fields': ('price', 'price_currency'),
+            'description': 'Set the registration fee. Leave price empty if the event is free.',
+        }),
         ('Motivation Letter', {
             'fields': ('motivation_theme',),
-            'description': 'Set the essay theme/question that delegates must answer in their motivation letter.',
+            'description': 'Set the essay theme/question delegates must answer.',
         }),
     )
 

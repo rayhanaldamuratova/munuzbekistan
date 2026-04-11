@@ -19,6 +19,7 @@
   <div class="container">
     <div class="apply-layout">
 
+      <!-- FORM -->
       <div class="apply-form-card">
         <form method="post" class="apply-form">
           {% csrf_token %}
@@ -40,6 +41,14 @@
                 <label>{% trans "Phone Number" %} *</label>
                 {{ form.phone }}
                 {% if form.phone.errors %}<span class="field-error">{{ form.phone.errors|join:", " }}</span>{% endif %}
+              </div>
+              <div class="form-group">
+                <label>{% trans "Telegram Username" %} *</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">@</span>
+                  {{ form.telegram }}
+                </div>
+                {% if form.telegram.errors %}<span class="field-error">{{ form.telegram.errors|join:", " }}</span>{% endif %}
               </div>
               <div class="form-group">
                 <label>{% trans "Region" %} *</label>
@@ -85,6 +94,7 @@
         </form>
       </div>
 
+      <!-- SIDEBAR -->
       <div class="apply-sidebar">
         <div class="sidebar-card">
           <h3>{% trans "Event Details" %}</h3>
@@ -100,6 +110,17 @@
             <div class="card-meta">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               {{ event.spots_left }} {% trans "spots remaining" %}
+            </div>
+            <!-- PRICE -->
+            <div class="card-meta" style="padding-top:12px;border-top:1px solid var(--border);margin-top:4px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <span style="font-weight:700;color:var(--text)">
+                {% if event.price %}
+                  {{ event.price_display }}
+                {% else %}
+                  {% trans "Free" %}
+                {% endif %}
+              </span>
             </div>
           </div>
           <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
@@ -125,6 +146,9 @@
 .apply-step { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--text-soft); }
 .step-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(26,110,245,0.12); border: 1px solid var(--blue); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
 .apply-sidebar { position: sticky; top: 88px; }
+.input-prefix-wrap { display: flex; align-items: center; }
+.input-prefix { background: var(--border); border: 1px solid var(--border-mid); border-right: none; padding: 12px 12px; border-radius: 8px 0 0 8px; font-weight: 700; color: var(--text-dim); font-size: 15px; }
+.input-prefix-wrap .form-input { border-radius: 0 8px 8px 0; }
 @media (max-width: 768px) {
   .apply-layout { grid-template-columns: 1fr; }
   .apply-sidebar { position: static; }

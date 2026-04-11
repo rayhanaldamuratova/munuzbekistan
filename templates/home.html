@@ -53,134 +53,46 @@
   </div>
 </section>
 
-<!--<section class="stats-section">-->
-<!--  <canvas class="star-canvas"></canvas>-->
-<!--  <div class="container" style="position:relative;z-index:1">-->
-<!--    <div class="stats-grid">-->
-<!--      <div><span class="stat-number">13</span><span class="stat-label">{% trans "Regions" %}</span></div>-->
-<!--      <div><span class="stat-number">1,000+</span><span class="stat-label">{% trans "Members" %}</span></div>-->
-<!--      <div><span class="stat-number">50+</span><span class="stat-label">{% trans "Events" %}</span></div>-->
-<!--      <div><span class="stat-number">3+</span><span class="stat-label">{% trans "Years" %}</span></div>-->
-<!--    </div>-->
-<!--  </div>-->
-<!--</section>-->
-
-<!--{% if partners %}-->
-<!--<div class="partners-ticker-wrap">-->
-<!--  <p class="ticker-label">{% trans "Proudly Supported By" %}</p>-->
-<!--  <div class="logos-slide" id="logosSlide">-->
-<!--    {% for partner in partners %}-->
-<!--      {% if partner.logo %}-->
-<!--        <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">-->
-<!--      {% else %}-->
-<!--        <span class="ticker-text">{{ partner.name }}</span>-->
-<!--      {% endif %}-->
-<!--    {% endfor %}-->
-<!--  </div>-->
-<!--</div>-->
-<!--<script>-->
-<!--  (function() {-->
-<!--    var slide = document.getElementById('logosSlide');-->
-<!--    if (slide) {-->
-<!--      var clone = slide.cloneNode(true);-->
-<!--      clone.id = '';-->
-<!--      slide.parentNode.appendChild(clone);-->
-<!--    }-->
-<!--  })();-->
-<!--</script>-->
-<!--{% endif %}-->
-
-
-
-
-
-<div class="partners-ticker-wrap">
-  <div class="ticker-track">
-    <div class="ticker-inner" id="partnersTicker">
-
-          <div class="ticker-item">
-            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logopift.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoyia.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logoorpm.jpg' %}" alt="{{ partner.name }}">
-          </div>
-          <div class="ticker-item">
-            <img src="{% static 'images/logorens.jpg' %}" alt="{{ partner.name }}">
-          </div>
-
-
+<!-- OUR PARTNERS HEADING + TICKER -->
+<section class="partners-section">
+  <div class="container">
+    <div class="section-tag" style="margin-bottom:32px">
+      <div class="section-tag-bar"></div>
+      <h2>{% trans "Our Partners" %}</h2>
     </div>
   </div>
-</div>
 
-
-
-
-
-
+  <div class="partners-ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-inner" id="partnersTicker">
+        <div class="ticker-item"><img src="{% static 'images/logopift.jpg' %}" alt="PIFT"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoyia.jpg' %}" alt="YIA"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoorpm.jpg' %}" alt="ORPM"></div>
+        <div class="ticker-item"><img src="{% static 'images/logorens.jpg' %}" alt="Renessans"></div>
+        <div class="ticker-item"><img src="{% static 'images/logopift.jpg' %}" alt="PIFT"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoyia.jpg' %}" alt="YIA"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoorpm.jpg' %}" alt="ORPM"></div>
+        <div class="ticker-item"><img src="{% static 'images/logorens.jpg' %}" alt="Renessans"></div>
+        <div class="ticker-item"><img src="{% static 'images/logopift.jpg' %}" alt="PIFT"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoyia.jpg' %}" alt="YIA"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoorpm.jpg' %}" alt="ORPM"></div>
+        <div class="ticker-item"><img src="{% static 'images/logorens.jpg' %}" alt="Renessans"></div>
+        <div class="ticker-item"><img src="{% static 'images/logopift.jpg' %}" alt="PIFT"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoyia.jpg' %}" alt="YIA"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoorpm.jpg' %}" alt="ORPM"></div>
+        <div class="ticker-item"><img src="{% static 'images/logorens.jpg' %}" alt="Renessans"></div>
+        <div class="ticker-item"><img src="{% static 'images/logopift.jpg' %}" alt="PIFT"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoyia.jpg' %}" alt="YIA"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoorpm.jpg' %}" alt="ORPM"></div>
+        <div class="ticker-item"><img src="{% static 'images/logorens.jpg' %}" alt="Renessans"></div>
+        <div class="ticker-item"><img src="{% static 'images/logopift.jpg' %}" alt="PIFT"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoyia.jpg' %}" alt="YIA"></div>
+        <div class="ticker-item"><img src="{% static 'images/logoorpm.jpg' %}" alt="ORPM"></div>
+        <div class="ticker-item"><img src="{% static 'images/logorens.jpg' %}" alt="Renessans"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section section-alt">
   <div class="container">

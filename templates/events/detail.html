@@ -51,6 +51,17 @@
             <div class="capacity-fill" style="width:{% widthratio event.registered_count event.capacity 100 %}%"></div>
           </div>
           <p class="capacity-text">{{ event.spots_left }} {% trans "spots remaining" %}</p>
+          {% if event.price %}
+          <div class="event-price-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            <span>{% trans "Registration Fee" %}: <strong>{{ event.price_display }}</strong></span>
+          </div>
+          {% else %}
+          <div class="event-price-badge event-price-free">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>{% trans "Free Event" %}</strong></span>
+          </div>
+          {% endif %}
 
           {% if user.is_authenticated %}
             {% if user_application %}
@@ -95,19 +106,24 @@
   position: sticky;
   top: 88px;
 }
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .event-detail-layout {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  /* Sidebar goes first on mobile so users see Apply button right away */
   .event-detail-sidebar {
     order: -1;
     position: static;
   }
-  .detail-img {
-    border-radius: 8px;
-  }
+  .detail-img { border-radius: 8px; }
+  .event-meta-row { flex-direction: column; gap: 8px; }
+  .page-header h1 { font-size: 28px; }
+}
+@media (max-width: 480px) {
+  .section { padding: 32px 0; }
+  .container { padding: 0 14px; }
+  .sidebar-card { padding: 18px; }
+  .sidebar-card h3 { font-size: 16px; }
 }
 </style>
 

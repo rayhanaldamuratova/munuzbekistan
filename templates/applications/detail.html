@@ -30,6 +30,12 @@
         <div class="app-detail-row"><span>{% trans "Phone" %}</span><strong>{{ application.phone }}</strong></div>
         <div class="app-detail-row"><span>{% trans "Region" %}</span><strong>{{ application.region }}</strong></div>
         <div class="app-detail-row"><span>{% trans "School" %}</span><strong>{{ application.school }}</strong></div>
+        {% if application.telegram %}
+        <div class="app-detail-row">
+          <span>{% trans "Telegram" %}</span>
+          <strong><a href="https://t.me/{{ application.telegram }}" target="_blank" style="color:var(--blue)">@{{ application.telegram }}</a></strong>
+        </div>
+        {% endif %}
       </div>
 
       <div class="app-detail-block">
